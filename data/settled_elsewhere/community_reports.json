@@ -1026,6 +1026,28 @@
     "CydeWeys",
     "jswiergo"
    ]
+  },
+  "mo-163665": {
+   "reason": "Community review (issue 185899): The question (https://mathoverflow.net/questions/163665) asks for an explicit description of the set 𝓡(M) = { M' ⊊ M | M' ∉ Im(ψ|_M), |M'| = k+j, j even } of subsets of a given M in [1, 2k+1] of size k+2i that are not in the image of the map ψ restricted to M. `statements/mo-163665.lean`'s `main` states a characterization of exactly this set: for M ⊆ {1, …, 2k+1} with |M| = k+2i, and A ⊊ M with |A| = k+2j, a set A is not in the image of ψ|_M if and only if lastMinimum(A; 2k+1) + 1 ∉ M. Here `lastMinimum A n` is the position of the rightmost global minimum of A's height walk over {0, …, n} (the scan uses ≤, so ties update rightward), `inRestrictedImage (2k+1) M A` encodes \"A ∈ Im(ψ|_M)\" by the first-minimum condition after inserting a new element of M above A, and the parameter shift (the question's even i read as 2i) matches the question's setup. So `main` is the iff: A is in 𝓡(M) precisely when one more than the value at the last minimum of A's height path is not in M. The page's sole answer proves exactly this iff: \"So now it is easy to generalize this for ψ|_M: A subset M'={i_1,...,i_l} of M is not in the image of ψ|_M iff i_{m(M')}+1 ∉ M.\" (Richard (the asker), sole answer, 201…",
+   "source": "https://mathoverflow.net/questions/163665",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/185899",
+   "date": "2026-12-04",
+   "reporter": "geoffreybyers",
+   "confirmed_by": [
+    "CydeWeys",
+    "matthewalbert-tech"
+   ]
+  },
+  "mo-278370": {
+   "reason": "Community review (issue 185852): The question (https://mathoverflow.net/questions/278370) asks: for a finite-dimensional Lie algebra g, if two deformations of g (Lie algebra structures on g[[t]] agreeing with g at t = 0) are infinitesimally equivalent — so that the cocycles defining the infinitesimal deformations are cohomologous — are they necessarily isomorphic, with the deformations assumed polynomial in t. `statements/mo-278370.lean`'s `main` is the \"yes\" answer to exactly that question, for every finite-dimensional real Lie algebra L: for any two polynomial deformations φ₁, φ₂ — sequences of ℝ-bilinear alternating maps, agreeing with the bracket of L at degree 0, with the Jacobi identity holding coefficient by coefficient — whose tangent cocycles φ₁ 1 and φ₂ 1 are cohomologous (their difference is the Chevalley–Eilenberg coboundary of some linear map h : L → L), there is a bijection Φ of g[[t]] carrying the first bracket to the second, i.e. the two Lie algebra structures on g[[t]] are isomorphic. No linearity of Φ is required: the header records that this is the weakest notion, so a no for it is a no for every stronger notion. The page gives a counterexample to exactly this claim, in a comment: \"Can't you get…",
+   "source": "https://mathoverflow.net/questions/278370",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/185852",
+   "date": "2026-12-04",
+   "reporter": "geoffreybyers",
+   "confirmed_by": [
+    "jswiergo",
+    "jwiedeman"
+   ]
   }
  }
 }

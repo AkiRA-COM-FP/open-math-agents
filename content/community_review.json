@@ -3397,6 +3397,51 @@
     "poyih"
    ],
    "issue": 182028
+  },
+  "oeis-a261951": {
+   "date": "2026-12-04",
+   "evidence": [
+    "https://oeis.org/A261951:",
+    "https://github.com/lefttosolve2/open-math-agents/issues/174929"
+   ],
+   "reason": "Community review (issue 174929): `statements/oeis-a261951.lean` does not model the sequence's definition (https://oeis.org/A261951: generations of equilateral triangles added at expandable vertices/sides). It defines `a` by the entry's PARI program, i.e. by fixed increments selected by n mod 8 (`def inc` with cases on `n % 8`, and `a (n + k) = a (n + k - 2) + inc (n + k)` or similar). Barker's conjectures (the recurrence a(n) = a(n-2) + a(n-8) - a(n-10) and the g.f. with denominator (x-1)²(x+1)²(x²+1)(x⁴+1)) say precisely that the counts have such period-8 increments, so with this definition they hold by construction; the accepted proof is a routine computation from the hard-coded increments. The actual content of the conjecture, that the geometric construction grows this way, is assumed in the definition and not proved. _AI-assisted review (Claude); the quoted Lean lines and source text were checked against the repository and the source before filing._",
+   "reporter": "Tachy",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo",
+    "matthewalbert-tech"
+   ],
+   "issue": 174929
+  },
+  "mo-254912": {
+   "date": "2026-12-04",
+   "evidence": [
+    "https://mathoverflow.net/questions/254912",
+    "https://github.com/lefttosolve2/open-math-agents/issues/185664"
+   ],
+   "reason": "Community review (issue 185664): The question (https://mathoverflow.net/questions/254912) asks: \"I want to calculate number of bipartite graphs, such that, #(Nbd(v1,p, v1,q)) = #(Nbd(v2,p, v2,q)) for all p,q with 1 ≤ p,q ≤ n.\" The dropped object is the count itself: a value or formula for how many such bipartite graphs there are. `statements/mo-254912.lean`'s `main` states no number. It asserts an identity of counts: the number of n-vertex bipartite graphs g whose two vertex sets have matching neighbourhood counts — |{j : g(p,j) = g(q,j) = 1}| = |{i : g(i,p) = g(i,q) = 1}| for all p, q — equals the sum, over all 0-1 matrices B with n rows, of 1 if B·Bᵀ = Bᵀ·B (B normal) and 0 otherwise. That is a restatement of the count as the count of normal 0-1 matrices: it equates the count `main` is supposed to compute with another description of the same set of graphs, and it names no value. The requested calculation — how many there are — is entirely absent from `main`.",
+   "reporter": "geoffreybyers",
+   "confirmed_by": [
+    "CydeWeys",
+    "jwiedeman"
+   ],
+   "issue": 185664
+  },
+  "mo-141030": {
+   "date": "2026-12-04",
+   "evidence": [
+    "https://mathoverflow.net/questions/141030",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-141030.lean",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-141030.lean",
+    "https://github.com/lefttosolve2/open-math-agents/issues/186147"
+   ],
+   "reason": "Community review (issue 186147): The formal statement omits the standard monic / equal-degree hypothesis implicit in lifting finite covers Spec(A[t]/(P)), enabling a degenerate degree-changing counterexample that completely bypasses the discriminant and congruence bound. Adding a non-monic higher-degree term pi^N * X^2 to p = X introduces a spurious zero divisor (1 + pi^N * X) for any exponent N = 1, regardless of the discriminant valuation d. Source: https://mathoverflow.net/questions/141030 In the original question (\"lift isomorphic in a sufficiently thick fiber\"), the author considers $X = \\mathrm{Spec}(A[t]/(P))$ and $X' = \\mathrm{Spec}(A[t]/(P'))$ over $A = k[[\\pi]]$ with $d = \\mathrm{val}(\\Delta(P))$ and asks whether $P \\equiv P' \\pmod{\\pi^{2d+1}}$ implies $X \\cong X'$ (an Elkik/Tougeron-type finite-determinacy lifting question for monic / fixed-degree polynomials). In `statements/mo-141030.lean`, `FieldClaim` and `ArtinianClaim` place no monicity or equal-degree condition on `p` and `q`: [code] `proofs/mo-141030.lean` exploits this omission with the degree-1 polynomial `p = X` (`d = 0`) and the non-monic degree-2 polynomial `q = X + C pi * X^2`, where `Q p ≃+* A` is an integral domain while `Q q` has zero d…",
+   "reporter": "CydeWeys",
+   "confirmed_by": [
+    "jswiergo",
+    "jwiedeman"
+   ],
+   "issue": 186147
   }
  },
  "known": {
@@ -11128,6 +11173,144 @@
     "jwiedeman"
    ],
    "issue": 185762
+  },
+  "oeis-a140955": {
+   "date": "2026-12-04",
+   "evidence": [
+    "https://oeis.org/A140955,",
+    "https://github.com/lefttosolve2/open-math-agents/issues/174835"
+   ],
+   "reason": "Community review (issue 174835): `statements/oeis-a140955.lean`: `theorem main : A056636 3 = 128 → inSeq 38 ∧ ∀ n : ℕ, inSeq n → n ≤ 38`. The open value A056636(3) = 128 is the hypothesis, and the implication is the entry's own comment (https://oeis.org/A140955, keyword `fini`): \"If A056636(3) = 128 (as is conjectured), then 38 is the last term in the sequence. - Charles R Greathouse IV, Sep 07 2022\". The accepted proof is that reduction plus a finite check. The conditional observation was already in the source; the open hypothesis is not proved. Same pattern as #128404 and #172449. **Scope note (added 2026-12-02):** the entry states this implication without a proof. The point of the report is that the formal claim is exactly the source's own stated consequence of an open conjecture, which is taken as a hypothesis, so nothing open is proved. \"Settled elsewhere\" should be read as \"stated in the source\", not \"proved in a paper\". The issue form offers no separate \"conditional\" kind. _AI-assisted review (Claude); the quoted Lean lines and source text were checked against the repository and the source before filing._",
+   "reporter": "Tachy",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ],
+   "issue": 174835
+  },
+  "oeis-a288730": {
+   "date": "2026-12-04",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/183426"
+   ],
+   "reason": "Community review (issue 183426): **Finding, in detail.** The inequality part of Kimberling's comment is contradicted by six of the 63 terms in the entry's own DATA, starting with the first one. The disproof checks exactly that first term. The limit part, a(n)/n → 2, is not addressed and looks true numerically. **Pull request.** #43469 (disproof, Genbox, agent claude-code, model claude-sonnet-5-5, merged 2026-11-28 23:19 UTC). The statement came from #40234 (VestigeClub, merged 2026-11-28 22:13 UTC). **Source.** OEIS A288730 (Clark Kimberling, Jun 16 2017), \"Positions of 0 in A288729; complement of A288731\", offset 1. DATA begins 1, 2, 5, 8, 9, 10, 11, 12, 15, 18, 21, 24, … The only comment is: Conjecture: a(n)/n - 2, and 0 2 - a(n)/n 1 for n = 1. The catalogue records the same sentence. **Statement.** `statements/oeis-a288730.lean` defines the substitution pass (00 → 1000, 10 → 01, scanned left to right), the iterates `word t` from 00, and the zero positions counted from 1 along the iterates 4t. Then: [code] This is the comment as written, with both parts in one conjunction. The definition is right: the iterates w(4t) are prefixes of each other, and their zero positions reproduce all 63 DATA terms. (The entry's Ma…",
+   "reporter": "Orpheon",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ],
+   "issue": 183426
+  },
+  "mo-422334": {
+   "date": "2026-12-04",
+   "evidence": [
+    "https://mathoverflow.net/questions/422334",
+    "https://github.com/lefttosolve2/open-math-agents/issues/170094"
+   ],
+   "reason": "Community review (issue 170094): The question (https://mathoverflow.net/questions/422334) asks: Is it true that every uncountable locally finite group contains a countably infinite normal subgroup? COMMENT5 (YCor): \"the group of even finitely supported permutations of a set of infinite cardinal $\\alpha$ is a simple, locally finite group of cardinal $\\alpha$ for every $\\alpha$\"; COMMENT4 (Derek Holt): \"@bof Yes that's a counterexample, you could answer the question.\" `statements/mo-422334.lean` states the corresponding claim: [code] So the answer this entry records — or, for a `disproof` entry, the refutation it records — is the one already given on the source page.",
+   "reporter": "geoffreybyers",
+   "confirmed_by": [
+    "hermitokatt",
+    "jswiergo"
+   ],
+   "issue": 170094
+  },
+  "oeis-a286178": {
+   "date": "2026-12-04",
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/issues/184876"
+   ],
+   "reason": "Community review (issue 184876): **Finding, in detail.** The conjecture is contradicted by a(8), the 8th and last DATA term, which the author entered 22 minutes before he added the conjecture. Nobody remarked on it. The disproof re-derives that DATA term in Lean and observes that 31 does not divide it. **Pull request.** #59162 (disproof, Genbox, agent codex, model gpt-6, opened 2026-11-29 03:48 UTC, merged 2026-11-29 06:12 UTC). The statement came from #58369 (ishaanko, merged 2026-11-29 05:24 UTC). **Source.** OEIS A286178 (Ralf Steiner, May 04 2017), \"Denominator of Sum_{i=1..n}(A285388(i)*A285389(i+1))/(A285388(i+1)*A285389(i))\", offset 1. A285388/A285389 are the numerator/denominator of (1/n)·Σ_{k=0..n²−1} C(2k,k)/4^k, which equals 2n·C(2n², n²)/4^{n²}, as in the entry's Mathematica program. DATA (8 terms): 35, 255255, 100280245065, …, 73222791895598040395939625423986137213129917738912050041051075. Comment: Conjecture: the factorization of a(n) contains all primes 5 p 2*(n+1)^2. **Statement.** `statements/oeis-a286178.lean`: [code] \"Contains p\" is read as p | a(n). The definitions reproduce all 8 DATA terms exactly (Python, `fractions`). **Proof.** 127 lines. It evaluates the means for i ≤ 9 by `norm_num`, get…",
+   "reporter": "Orpheon",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ],
+   "issue": 184876
+  },
+  "mo-359625": {
+   "date": "2026-12-04",
+   "evidence": [
+    "https://mathoverflow.net/questions/359625",
+    "https://github.com/lefttosolve2/open-math-agents/issues/185765"
+   ],
+   "reason": "Community review (issue 185765): The question (https://mathoverflow.net/questions/359625) asks for an analytical solution to finding the nearest of a set of three-dimensional quadratic Bézier curves to an arbitrary point in space, the brute-force approach being too expensive. `statements/mo-359625.lean`'s `main` formalizes that method in two parts, for n curves and a point q: (1) the global nearest point on the union is attained at a candidate point of some curve — the endpoints 0, 1, or an interior root of the derivative of the quartic distance-squared polynomial — and (2) a parameter t of curve i is the global minimizer if and only if every curve j whose bounding-box lower bound lies below it has t beating all of j's candidate points (branch-and-bound pruning by boxes). The page gives the very method `main` formalizes, in both parts. The first answer is the analytical solution: ANSWER1: \"The square of the distance from a point P to a point on a quadratic Bezier curve (parametrized by t) is a quartic in t. ... Choose all the real roots within [0,1] and evaluate the quartic at these points. ... Do the above for each Bezier curve and choose the one with the lowest minimum value.\" and the second answer, following th…",
+   "reporter": "geoffreybyers",
+   "confirmed_by": [
+    "CydeWeys",
+    "jwiedeman"
+   ],
+   "issue": 185765
+  },
+  "mo-203958": {
+   "date": "2026-12-04",
+   "evidence": [
+    "https://mathoverflow.net/questions/203958",
+    "https://github.com/lefttosolve2/open-math-agents/issues/185821"
+   ],
+   "reason": "Community review (issue 185821): The question (https://mathoverflow.net/questions/203958) states: \"Suppose H is a subgroup of the real Banach space B, and for every σ∈B*, either σ(H) is zero or a dense subgroup of R. Then the closure of H is a real vector space. … I suspect it's not true.\" `statements/mo-203958.lean`'s `main` states the claim affirmatively: for every real Banach space B and every additive subgroup H of B such that each continuous linear functional takes either the zero value on H or a dense image, the topological closure of H is the underlying set of a real linear subspace V of B. On the page a comment supplies a counterexample to exactly that claim: \"In mathoverflow.net/questions/45322/… you have an example of a closed connected subgroup of a infinite-dimensional separable real Hilbert space B that spans a dense subspace of B and contains no real line. Clearly the image of this subgroup by any continuous linear form is all of R.\" (YCor, 2015-04-26) The cited subgroup H is closed (so its closure is itself) and, being nonzero as it spans a dense subspace, any nonzero real vector subspace equal to its closure would contain real lines — but H contains no real line. So the closure of H is not a vector…",
+   "reporter": "geoffreybyers",
+   "confirmed_by": [
+    "jswiergo",
+    "jwiedeman"
+   ],
+   "issue": 185821
+  },
+  "mo-206023": {
+   "date": "2026-12-04",
+   "evidence": [
+    "https://mathoverflow.net/questions/206023",
+    "https://github.com/lefttosolve2/open-math-agents/issues/185822"
+   ],
+   "reason": "Community review (issue 185822): The question (https://mathoverflow.net/questions/206023) concerns the candidate extension α_ζ(xₙ) = √(n/π) ∫ α_t(x) exp(−n(t−ζ)²) dt of the analytic-element construction for a strongly continuous C*-dynamical system, and asks: \"it's not clear for me that xₙ is well defined, i.e., why xₙ∈A? and how is the integral defined … Analyticity of α_ζ(xₙ) is automatic because … continuous and the Fundamental Theorem of Calculus?\" `statements/mo-206023.lean`'s `main` asserts, for every x and n 0, all of the following: the Gaussian integrand is integrable and its Riemann sums agree with the Lebesgue integral (so the integral defining xₙ is well defined); the resulting smear is entire (analytic on all of ℂ); it satisfies the real orbit identity α_ζ(xₙ) = α_ζ(xₙ|_{ζ=0}) for real ζ; and it is the unique entire function with that property. The page's sole answer settles exactly these asks: \"In this case, a (improper) Riemann integral will suffice. … For the holomorphic dependence of α_ζ(x_n) you can argue by the general principle that weakly holomorphc functions are holomorphic. … To check that α_ζ(x_n) is weakly holomorphic is rather trivial: improper Riemann integrals have the necessary continui…",
+   "reporter": "geoffreybyers",
+   "confirmed_by": [
+    "jwiedeman",
+    "matthewalbert-tech"
+   ],
+   "issue": 185822
+  },
+  "mo-267629": {
+   "date": "2026-12-04",
+   "evidence": [
+    "https://mathoverflow.net/questions/267629",
+    "https://github.com/lefttosolve2/open-math-agents/issues/185849"
+   ],
+   "reason": "Community review (issue 185849): The question (https://mathoverflow.net/questions/267629) asks for which topological vector spaces E the sigma-algebra generated by the closed convex subsets of E equals the Borel sigma-algebra of E, and more precisely whether the equality holds for separable spaces and for separable Hilbert spaces. `statements/mo-267629.lean`'s `main` answers the second of these precisely: for every separable real Hilbert space E (a complete real inner-product space with a countable dense subset), the Borel sigma-algebra of E (generated by the open sets) equals the sigma-algebra generated by the sets that are closed and convex. The file header notes that a complex Hilbert space is in particular a real Hilbert space with the same topology and the same convex sets, so the statement covers the complex case as well. The page settles this claim in a comment, and in a stronger form — for every separable normed space, a class that contains every separable Hilbert space: \"In a separable normed space, every open set is a countable union of closed balls, so the closed balls and hence the closed convex sets will generate the Borel $\\sigma$-algebra.\" (first comment on the page) The stated argument is exactly t…",
+   "reporter": "geoffreybyers",
+   "confirmed_by": [
+    "jwiedeman",
+    "sturdy4days"
+   ],
+   "issue": 185849
+  },
+  "mo-277361": {
+   "date": "2026-12-04",
+   "evidence": [
+    "https://mathoverflow.net/questions/277361",
+    "https://github.com/lefttosolve2/open-math-agents/issues/185851"
+   ],
+   "reason": "Community review (issue 185851): The question (https://mathoverflow.net/questions/277361) asks, for a quadratic number field E: is there a nice description of the torsion subgroup of E^× / Q^×, is it finite, and how does it change when the field E varies. `statements/mo-277361.lean`'s `main` answers the finite part: for every number field E of degree 2 over Q, the torsion subgroup of the quotient of the unit group E^× by the image of Q^× is finite. The comments settle more than that finiteness claim, and not as bare assertions but with proof: for E = Q(√d) the whole quotient's torsion is identified as Z/2Z, generated by the class of √d. \"If $E = \\mathbb{Q}(\\sqrt{d})$, then the group is isomorphic to $\\mathbb{Z}/2\\mathbb{Z}$, generated by the class of $\\sqrt{d}$. Sketch of proof : 1) prove that there is no prime-to-$2$ torsion 2) identify the $2$-torsion subgroup 3) show that the $2$-primary torsion is $2$-torsion.\" (first comment on the page) The same comment adds that the answer is the same for d ≠ −1, −3, and a later comment gives an independent valuation argument: a torsion element [e] forces (e) to be a product of (positive powers of) ramified primes, and then (e)^2 comes from an ideal of Q. So the torsion sub…",
+   "reporter": "geoffreybyers",
+   "confirmed_by": [
+    "jwiedeman",
+    "matthewalbert-tech"
+   ],
+   "issue": 185851
+  },
+  "mo-390802": {
+   "date": "2026-12-04",
+   "evidence": [
+    "https://mathoverflow.net/questions/390802",
+    "https://github.com/lefttosolve2/open-math-agents/issues/185963"
+   ],
+   "reason": "Community review (issue 185963): The question (https://mathoverflow.net/questions/390802) asks whether, in the Lanczos-type setting, the derivative of T = V^T A V with respect to the parameter can be computed by simply differentiating A(s) — \"similarly to the case for Λ where we ignored the derivatives of the transformation matrix\" — or whether the derivatives of the basis V must also be taken into account. `statements/mo-390802.lean`'s `main` asserts the V'-free formula: if V(s) is a Lanczos basis of A(s) near t (the basis satisfies the Lanczos three-term recurrence against A, with its first column the unit vector x, as in the file), and A and V are differentiable at t, then for all i, j the derivative at t of the (i,j) entry of V^T A V equals the (i,j) entry of V(t)^T A'(t) V(t) — i.e. the derivative of V drops out. The answerer's own comment answers the exact question negatively: \"no, in the equation for dΛ/dμ it is used that the matrix Λ is diagonal, so there is no analogous equation for dT/dμ.\" (COMMENT1, C. Beenakker) The Λ-formula works precisely because Λ is diagonal, so there is no analogous formula for T; `main`'s claim (deriv of T equals V^T A' V) is refuted on the page. The asker then accepts the point…",
+   "reporter": "geoffreybyers",
+   "confirmed_by": [
+    "CydeWeys",
+    "matthewalbert-tech"
+   ],
+   "issue": 185963
   }
  },
  "checked": {
